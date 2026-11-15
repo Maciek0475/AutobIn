@@ -9,4 +9,9 @@ __pycache__/
 !.vscode/launch.json
 !.vscode/extensions.json
 *.code-workspace
-data/
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+data/**/*.JPG
+data/**/*.JPEG
+data/**/*.PNG
