@@ -1,0 +1,27 @@
+services:
+  classifier:
+    build:
+      context: .
+      dockerfile: Dockerfile.classifier
+    container_name: rpi_classifier
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    environment:
+      - SERVO_URL=http://servo:8002
+    depends_on:
+      - servo
+
+  servo:
+    build: ./servo
+    container_name: rpi_servo
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+    # ODKOMENTUJ DOPIERO NA RASPBERRY PI 5:
+    # privileged: true
+    # devices:
+    #   - /dev/gpiomem0:/dev/gpiomem0
+    #   - /dev/i2c-1:/dev/i2c-1
