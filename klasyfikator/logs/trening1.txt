@@ -1,0 +1,50 @@
+LAST:
+Loss:               0.4410
+Accuracy:           0.9274
+Balanced accuracy:  0.9370
+Cohen's kappa:      0.8817
+MCC:                0.8832
+   macro -> precision 0.9126 | recall 0.9370 | F1 0.9236
+weighted -> precision 0.9305 | recall 0.9274 | F1 0.9278
+
+               precision    recall  f1-score   support
+
+       glass     0.8687    0.9478    0.9065       747
+       paper     0.8992    0.9576    0.9274       801
+     plastic     0.9699    0.9057    0.9367      1813
+
+    accuracy                         0.9274      3361
+   macro avg     0.9126    0.9370    0.9236      3361
+weighted avg     0.9305    0.9274    0.9278      3361
+
+Confusion matrix:
+ [[ 708   12   27]
+ [  10  767   24]
+ [  97   74 1642]
+
+
+
+BEST:
+
+Loss:               0.4410
+Accuracy:           0.9274
+Balanced accuracy:  0.9370
+Cohen's kappa:      0.8817
+MCC:                0.8832
+   macro -> precision 0.9126 | recall 0.9370 | F1 0.9236
+weighted -> precision 0.9305 | recall 0.9274 | F1 0.9278
+
+               precision    recall  f1-score   support
+
+       glass     0.8687    0.9478    0.9065       747
+       paper     0.8992    0.9576    0.9274       801
+     plastic     0.9699    0.9057    0.9367      1813
+
+    accuracy                         0.9274      3361
+   macro avg     0.9126    0.9370    0.9236      3361
+weighted avg     0.9305    0.9274    0.9278      3361
+
+Confusion matrix:
+ [[ 708   12   27]
+ [  10  767   24]
+ [  97   74 1642]]

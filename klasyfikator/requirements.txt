@@ -1,0 +1,1 @@
+pip install "matplotlib==3.8.4" "numpy<2"

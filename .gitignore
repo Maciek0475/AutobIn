@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.vscode
+klasyfikator/data/
+klasyfikator/models/*.keras
+klasyfikator/bad_files/
+klasyfikator/conflicts_removed/
+klasyfikator/duplicates_removed/
