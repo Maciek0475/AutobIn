@@ -1,6 +1,9 @@
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from ai_edge_litert.interpreter import Interpreter
 import threading
+import io
+import numpy as np
+from PIL import Image
 
 MODEL_PATH = "autobin_v0.tflite"
 
@@ -14,8 +17,17 @@ _, HEIGHT, WIDTH, _ = input_details["shape"]
 lock = threading.Lock()
 
 
-def classify_image(data: bytes) -> tuple[str, float]:
-    pass
+def classify_image(data: bytes) -> tuple[int, float]:
+    img = Image.open(io.BytesIO(data)).convert("RGB").resize((WIDTH, HEIGHT), Image.BILINEAR)
+    x = np.asarray(img, dtype=np.float32)[None]
+
+    with lock:
+        interpreter.set_tensor(input_details["index"], x)
+        interpreter.invoke()
+        probs = interpreter.get_tensor(output_details["index"])[0]
+
+    label = int(probs.argmax())
+    return label, float(probs[label])
 
 
 @app.post("/classify")
