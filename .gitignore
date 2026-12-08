@@ -15,3 +15,5 @@ klasyfikator/models/*.keras
 klasyfikator/bad_files/
 klasyfikator/conflicts_removed/
 klasyfikator/duplicates_removed/
+*Zone.Identifier
+*:Zone.Identifier
