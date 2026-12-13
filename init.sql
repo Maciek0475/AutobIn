@@ -3,18 +3,18 @@ CREATE TABLE classification_logs (
     
     thrown_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     
-    category VARCHAR(20) NOT NULL CHECK (
-        category IN ('PLASTIC', 'PAPER', 'GLASS', 'MIXED')
+    category VARCHAR(20) NOT NULL CHECK ( 
+        category IN ('GLASS', 'PAPER', 'PLASTIC', 'MIXED')
     ),
     confidence REAL CHECK (confidence BETWEEN 0.0 AND 1.0),                       
     inference_time_s REAL NOT NULL,                        
     
-    image_path VARCHAR(255),                               
+    image_data BYTEA,                                     
     status VARCHAR(20) NOT NULL DEFAULT 'SUCCESS' CHECK (
         status IN ('SUCCESS', 'FALLBACK', 'ERROR')
     ),
     corrected_category VARCHAR(20) DEFAULT NULL CHECK (     
-        corrected_category IN ('PLASTIC', 'PAPER', 'GLASS', 'MIXED')
+        corrected_category IN ('GLASS', 'PAPER', 'PLASTIC', 'MIXED')
     ),
     notes TEXT                                              
 );
@@ -23,7 +23,7 @@ CREATE INDEX idx_classification_logs_thrown_at ON classification_logs(thrown_at 
 
 CREATE TABLE bin_compartments (
     category VARCHAR(20) PRIMARY KEY CHECK (
-        category IN ('PLASTIC', 'PAPER', 'GLASS', 'MIXED')
+        category IN ('GLASS', 'PAPER', 'PLASTIC', 'MIXED')
     ),
     fill_level_percent INT NOT NULL DEFAULT 0 CHECK (fill_level_percent BETWEEN 0 AND 100),
     items_count INT NOT NULL DEFAULT 0,                     
@@ -33,7 +33,7 @@ CREATE TABLE bin_compartments (
 );
 
 INSERT INTO bin_compartments (category, fill_level_percent, items_count, is_full_alert) VALUES
-    ('PLASTIC', 0, 0, FALSE),
-    ('PAPER', 0, 0, FALSE),
     ('GLASS', 0, 0, FALSE),
+    ('PAPER', 0, 0, FALSE),
+    ('PLASTIC', 0, 0, FALSE),
     ('MIXED', 0, 0, FALSE);
